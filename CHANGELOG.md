@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 In particular, the API is still evolving and may change between minor versions, although we'll aim to document such changes here.
 
 ## [Unreleased]
+- Fix scalar-last constructor for deprecated `Rotation` class [Issue #170](https://github.com/PineTreeLabs/archimedes/issues/170)
 
 ## [0.5.0] - 2026-09-24
 - Add support for `scipy.special.erf/erfinv` as dispatch-supported ufuncs
