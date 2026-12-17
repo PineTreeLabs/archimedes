@@ -121,14 +121,15 @@ class Rotation:
     Parameters
     ----------
     quat : array_like, shape (4,)
-        Quaternion representing the rotation. By default, this is in scalar-first
-        format (i.e. [w, x, y, z]). See `scalar_first` parameter.  Typically, the
-        class should not be constructed directly, but instead initialized with one of
-        the class methods like `from_quat`, `from_matrix`, or `from_euler`.
+        Quaternion representing the rotation, in scalar-first format
+        (i.e. [w, x, y, z]). Typically, the class should not be constructed
+        directly, but instead initialized with one of the class methods like
+        `from_quat`, `from_matrix`, or `from_euler`. To create a rotation from a
+        scalar-last quaternion, use ``from_quat(quat, scalar_first=False)``.
     scalar_first : bool, optional
-        If True, the quaternion is in scalar-first format (i.e. [w, x, y, z]).
-        If False, the quaternion is in scalar-last format (i.e. [x, y, z, w]).
-        Default is True.
+        Not used. The stored quaternion is always in scalar-first format, and
+        all instances created by the class methods set this to True. Default is
+        True.
 
     Methods
     -------
@@ -249,9 +250,11 @@ class Rotation:
         if quat.shape not in [(4,), (1, 4), (4, 1)]:
             raise ValueError("Quaternion must have shape (4,), (1, 4), or (4, 1)")
         quat = quat.flatten()
+        if not scalar_first:
+            quat = np.roll(quat, 1)  # Convert to scalar-first format
         if normalize:
             quat = _normalize(quat)
-        return cls(quat=quat, scalar_first=scalar_first)
+        return cls(quat=quat, scalar_first=True)
 
     @classmethod
     def from_matrix(cls, matrix: np.ndarray) -> Rotation:

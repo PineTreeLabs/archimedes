@@ -79,6 +79,23 @@ class TestRotation:
         q0_nsf = Rotation.identity().as_quat(scalar_first=False)
         assert np.allclose(q0_nsf, np.array([0, 0, 0, 1]))
 
+    @pytest.mark.parametrize(
+        "quat",
+        [
+            np.array([1.0, 0.0, 0.0, 0.0]),  # 180 deg about x
+            np.array([0.1, 0.2, 0.3, 0.9]),
+            np.array([-0.5, 0.4, -0.2, 0.3]),
+        ],
+    )
+    def test_from_quat_scalar_last(self, quat):
+        R = Rotation.from_quat(quat, scalar_first=False)
+        R_scipy = ScipyRotation.from_quat(quat)  # SciPy default is scalar-last
+        quat = quat / np.linalg.norm(quat)
+
+        assert np.allclose(R.as_matrix(), R_scipy.as_matrix())
+        assert np.allclose(R.as_quat(scalar_first=False), quat)
+        assert np.allclose(R.as_quat(scalar_first=True), np.roll(quat, 1))
+
     def _quat_roundtrip(self, euler_orig, seq, debug=False):
         R = Rotation.from_euler(seq, euler_orig)
         assert len(R) == 4
