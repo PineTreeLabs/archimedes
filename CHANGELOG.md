@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 In particular, the API is still evolving and may change between minor versions, although we'll aim to document such changes here.
 
 ## [Unreleased]
+- Bump certifi, filelock, mistune, msgpack, setuptools, soupsieve, tornado to resolve vulnerabilities (not expected to be relevant to Archimedes specifically)
 
 ## [0.5.0] - 2026-09-24
 - Add support for `scipy.special.erf/erfinv` as dispatch-supported ufuncs
